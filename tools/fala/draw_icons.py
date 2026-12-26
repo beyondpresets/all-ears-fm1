@@ -60,3 +60,13 @@ GAME = {  # order of IC_* in echo_game.h, from IC_NOTE
  'O': ['g 22 6 22 94 92 50'],                                                                                       # play
  'P': ['g 60 2 18 56 46 56 38 98 82 40 54 40'],                                                                     # bolt
 }
+LAYERS = {  # Lost Hours: one per layer
+ 'A': ['a 13 4 22 52 78 180 360', 'a 13 48 22 96 78 0 180'],                                    # dark matter: a wave
+ 'B': ['r 18 4 82 96 12', '-e 40 14 60 34', '-e 28 42 72 86', 'e 42 56 58 72'],                 # sub engine: speaker
+ 'C': ['l 8 12 6 44 36', 'l 8 88 6 56 36', 'e 8 32 92 62', 'g 8 47 92 47 84 90 16 90'],         # tribal perc: drum, sticks
+ 'D': ['g 60 2 18 56 46 56 38 98 82 40 54 40'],                                                 # glitch noise: bolt
+ 'E': ['e 4 4 96 96', '-e 28 26 41 48', '-e 59 26 72 48', '-a 8 24 24 76 80 25 155'],           # acid machine: smiley
+ 'F': ['a 11 6 6 94 94 60 360', 'a 11 27 27 73 73 -20 270', 'e 43 43 57 57', 'l 11 88 50 74 66'],  # deep drone: spiral
+ 'G': ['e 24 2 76 56', 'r 43 50 57 98 6', '-e 40 14 50 24'],                                    # shaker dust: maraca
+ 'H': ['r 6 8 20 78 5', 'r 28 18 42 78 5', 'r 50 28 64 78 5', 'r 72 38 86 78 5', 'r 2 82 94 94 5'],  # wood spirit: bars
+}

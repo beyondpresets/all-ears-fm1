@@ -6,10 +6,10 @@ trance, electro and hard techno. Spoken menus via a tiny built-in speech synth (
 sound icons and light waves. Formerly called Echo Ludwig; Ludwig is still its voice.
 The screen uses the **Fala 240** style of Beyond Presets: one large word and an icon on a bright field.
 
-[![build](https://github.com/orion-musica/Echo-Ludwig-FM-1/actions/workflows/build.yml/badge.svg)](https://github.com/orion-musica/Echo-Ludwig-FM-1/actions/workflows/build.yml)
+[![build](https://github.com/beyondpresets/all-ears-fm1/actions/workflows/build.yml/badge.svg)](https://github.com/beyondpresets/all-ears-fm1/actions/workflows/build.yml)
 
-[**Play in the browser**](https://orion-musica.github.io/Echo-Ludwig-FM-1/play/) ·
-[**Install on the FM-1**](https://orion-musica.github.io/Echo-Ludwig-FM-1/install/) ·
+[**Play in the browser**](https://beyondpresets.github.io/all-ears-fm1/play/) ·
+[**Install on the FM-1**](https://beyondpresets.github.io/all-ears-fm1/install/) ·
 [Player notes](ECHO_README.md)
 
 > **Experimental.** First builds for device testing. Back up your FM-1 projects before installing:

@@ -1,10 +1,10 @@
 /* VOICE: calm, plain, spoken first. IDEA: the FM-1's bright screen with one large word.
    COLOUR: the Beyond Presets ink, cream, yellow and lime; the high-contrast choices stay pure black, white and yellow.
    TYPE: Asimovian for the name and the main titles, Atkinson Hyperlegible (Braille Institute) for all reading text. */
-:root{--bg:#2f2d28;--ink:#fffcf0;--quiet:#d9d5c6;--line:#7d796d;--focus:#eefc57;--card:#3b3933;--hi:#eefc57;--hi-ink:#2f2d28}
-html.t-dark{--bg:#000;--ink:#fff;--quiet:#c8c8c8;--line:#5a5a5a;--focus:#ffd400;--card:#111;--hi:#fff;--hi-ink:#000}
-html.t-light{--bg:#fff;--ink:#000;--quiet:#333;--line:#767676;--focus:#0047ff;--card:#f2f2f2;--hi:#000;--hi-ink:#fff}
-html.t-yellow{--bg:#000;--ink:#ffeb3b;--quiet:#ffe866;--line:#ffeb3b;--focus:#fff;--card:#141400;--hi:#ffeb3b;--hi-ink:#000}
+:root{--bg:#2f2d28;--ink:#fffcf0;--quiet:#d9d5c6;--line:#7d796d;--focus:#eefc57;--card:#3b3933;--hi:#eefc57;--hi-ink:#2f2d28;--sun:#fcd757;--fire:#fc7a57;--on:#2f2d28}
+html.t-dark{--bg:#000;--ink:#fff;--quiet:#c8c8c8;--line:#5a5a5a;--focus:#ffd400;--card:#111;--hi:#fff;--hi-ink:#000;--sun:var(--card);--fire:var(--card);--on:var(--ink)}
+html.t-light{--bg:#fff;--ink:#000;--quiet:#333;--line:#767676;--focus:#0047ff;--card:#f2f2f2;--hi:#000;--hi-ink:#fff;--sun:var(--card);--fire:var(--card);--on:var(--ink)}
+html.t-yellow{--bg:#000;--ink:#ffeb3b;--quiet:#ffe866;--line:#ffeb3b;--focus:#fff;--card:#141400;--hi:#ffeb3b;--hi-ink:#000;--sun:var(--card);--fire:var(--card);--on:var(--ink)}
 @media (prefers-color-scheme: light){html.t-auto{--bg:#fffcf0;--ink:#2f2d28;--quiet:#4a4740;--line:#767265;--focus:#0047ff;--card:#fff;--hi:#2f2d28;--hi-ink:#eefc57}}
 html.s-1{font-size:112.5%}html.s-2{font-size:150%}html.s-3{font-size:200%}
 *{box-sizing:border-box;min-width:0}
@@ -106,3 +106,16 @@ a.cardlink{display:block;text-decoration:none}a.cardlink:hover{border-color:var(
 a.cardlink h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 .faq details{border-bottom:2px solid var(--line);padding:.6rem 0}
 .faq summary{cursor:pointer;font-weight:700;min-height:2.75rem;display:flex;align-items:center}
+
+/* ---- Beyond Presets bands. The high-contrast choices turn them into plain cards. ---- */
+.names{display:inline-flex;align-items:center;gap:.6rem}.org{display:inline-flex;color:var(--ink);min-height:2.75rem;align-items:center}
+.band{background:var(--sun);color:var(--on);border-radius:1.5rem;padding:1.5rem 1.6rem;border:2px solid var(--on)}
+.band.fire{background:var(--fire)}.band a{color:var(--on)}.band h1,.band h2{margin-top:0;border:0;padding-top:0}
+.tag{font-size:1.5rem;font-weight:700;line-height:1.3;margin:0 0 1rem}
+.band :focus-visible{outline-color:var(--on)}
+.band .big-links a{border-color:var(--on);background:var(--on);color:var(--sun)}.band.fire .big-links a{color:var(--fire)}.band .big-links a:hover{background:transparent;color:var(--on)}
+.band .big-links a+a{background:transparent;color:var(--on)}
+.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--on);border-radius:1rem;padding:1rem 1.1rem;margin:1rem 0}
+.prompt mark{background:var(--hi);color:var(--hi-ink);padding:0 .2em}
+.fam{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem 1.25rem}.fam a{font-weight:700;display:inline-flex;min-height:2.75rem;align-items:center}.fam span{display:block}
+section{scroll-margin-top:1rem}

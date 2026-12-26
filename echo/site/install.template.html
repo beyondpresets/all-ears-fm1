@@ -25,18 +25,19 @@
 
 <main id="main" tabindex="-1">
   <div class="wrap">
-    <h1>Install All Ears</h1>
-    <p class="lead">Put the game on your M-VAVE FM-1 from the browser, over a USB cable. No drivers, no apps. About five minutes.</p>
-    <div class="note" role="note"><strong>Experimental</strong>All Ears is new and has been tested on very few devices. Back up first, and keep the FM-1 powered and connected until the installer says it is done. The original firmware is built into the installer, so you can always go back.</div>
+    <div class="band"><h1>Install All Ears</h1>
+    <p class="tag">After this, the game speaks for itself.</p>
+    <p>It installs from this page over a USB cable, with no drivers and no extra apps. It takes about five minutes, and you can go back to the original firmware whenever you like.</p></div>
+    <div class="note" role="note"><strong>Honest label</strong>All Ears is new and has been tested on very few devices. Back up first, and keep the FM-1 powered and connected until the installer says it is done. The original firmware is built into the installer, so you can always go back.</div>
 
     <section aria-labelledby="install">
-      <h2 id="install">Installer</h2>
+      <h2 id="install">Ready when you are</h2>
       <p>This page checks your browser and the build, then opens the official FM1 Open installer.</p>
       <div class="panel">
         <div>
           <div class="lcdbox" aria-live="polite" aria-atomic="true">
             <span class="sr">Status:</span>
-            <div class="state" id="state">CHECKING…</div>
+            <div class="state" id="state">Checking…</div>
             <p id="state-note">Please wait.</p>
           </div>
           <p style="margin-top:1rem"><a class="button" id="start" href="flasher.html" aria-disabled="true">Start the installer</a></p>
@@ -83,6 +84,15 @@
       <p>The installer page itself comes from FM1 Open and looks different from this website. If it is hard to use with your screen reader, ask a sighted friend for these few steps; after that, the game speaks for itself.</p>
     </section>
 
+    <section aria-labelledby="first" class="band" style="margin-top:3rem">
+      <h2 id="first">Your first five minutes</h2>
+      <ol>
+        <li><strong>Listen.</strong> Ludwig welcomes you and reads the menu. Press a key on the left or right half of the keys to move, and any button to choose.</li>
+        <li><strong>Find middle C.</strong> It is the 8th key from the left. Key Explorer in the main menu names every key you press.</li>
+        <li><strong>Play the first record.</strong> Two short beeps mean it is your turn.</li>
+      </ol>
+    </section>
+
     <section aria-labelledby="files">
       <h2 id="files">Files</h2>
       <p>Everything is open. Check the firmware against its SHA-256 before installing by hand.</p>
@@ -96,9 +106,9 @@
     </section>
 
     <section aria-labelledby="stock">
-      <h2 id="stock">Back to the original firmware</h2>
+      <h2 id="stock">You can always go back</h2>
       <p>Changed your mind? Open the installer and choose <strong>Restore original V15</strong>. It installs the original firmware and restores all 128 factory voices.</p>
-      <div class="note" role="note"><strong>Progress</strong>The original firmware does not keep All Ears's stars and settings. To come back to All Ears later, use force flash again.</div>
+      <div class="note" role="note"><strong>Progress</strong>The original firmware does not keep your All Ears stars and settings. To come back to All Ears later, use force flash again.</div>
     </section>
 
     <section aria-labelledby="help" class="faq">
@@ -106,8 +116,14 @@
       <details><summary>The browser does not find the FM-1</summary><p>Close other MIDI apps and installer tabs, switch the FM-1 off and on, reconnect the cable and choose Connect again. Connection details in the installer show which MIDI ports the browser found.</p></details>
       <details><summary>The start button does not work</summary><p>The ready check above says why. Wrong browser: use Chrome or Edge on a computer; Safari, Firefox and phones cannot talk to MIDI devices. Opened as a file: run <code>OPEN-SITE.bat</code> so the page runs on localhost.</p></details>
       <details><summary>The update stopped halfway</summary><p>Keep the cable in, switch the FM-1 off and on, reconnect and run the installer again with force flash.</p></details>
-      <details><summary>It says NOT BUILT</summary><p>The firmware has to be compiled once. On Windows run <code>INSTALL-ECHO.bat</code> in the project folder. It builds All Ears and opens this page on <code>http://localhost:8766</code>.</p></details>
+      <details><summary>It says “Not built yet”</summary><p>The firmware has to be compiled once. On Windows run <code>INSTALL-ECHO.bat</code> in the project folder. It builds All Ears and opens this page on <code>http://localhost:8766</code>.</p></details>
       <details><summary>Will I lose my projects?</summary><p>An update with the same storage layout keeps valid project slots and the sample bank; All Ears uses slot 15 for its progress. Switching from V15 does not keep them. Back up either way.</p></details>
+    </section>
+
+    <section aria-labelledby="stuck">
+      <h2 id="stuck">Still stuck?</h2>
+      <p>Tell us what you hear and what you tried. Someone in our free community can help, and beginners are welcome.</p>
+      <div class="big-links"><a href="https://discord.gg/8esPephVc">Ask on Discord</a><a href="../#yours">Make All Ears your own</a></div>
     </section>
   </div>
 </main>
@@ -133,10 +149,10 @@ if (built) {
 }
 const start = $('start');
 let state, note;
-if (!built) { state = 'NOT BUILT'; note = 'Compile once with INSTALL-ECHO.bat (see Help).'; }
-else if (!midi || mobile) { state = 'WRONG BROWSER'; note = 'Open this page in Chrome or Edge on a computer.'; }
-else if (!secure) { state = 'OPEN VIA SERVER'; note = 'Run OPEN-SITE.bat, or use the https site.'; }
-else { state = 'READY'; note = 'Connect the FM-1 and choose Start the installer.'; start.setAttribute('aria-disabled', 'false'); }
+if (!built) { state = 'Not built yet'; note = 'The firmware has to be built once. Run INSTALL-ECHO.bat (see Help).'; }
+else if (!midi || mobile) { state = 'Another browser, please'; note = 'Open this page in Chrome or Edge on a computer.'; }
+else if (!secure) { state = 'Open it over https'; note = 'Run OPEN-SITE.bat, or use the https site.'; }
+else { state = 'Ready'; note = 'Connect the FM-1 and choose Start the installer.'; start.setAttribute('aria-disabled', 'false'); }
 if (built && start.getAttribute('aria-disabled') === 'true') $('start-note').textContent = 'You can still save the installer from Files and open it in a supported browser.';
 if (start.getAttribute('aria-disabled') === 'true') start.removeAttribute('href');
 $('state').textContent = state;

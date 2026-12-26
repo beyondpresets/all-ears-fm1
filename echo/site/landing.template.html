@@ -36,10 +36,12 @@
 
 <main id="main" tabindex="-1">
   <div class="wrap">
-    <section data-read aria-labelledby="top">
+    <section data-read aria-labelledby="top" class="band">
       <h1 id="top">All Ears</h1>
-      <p class="lead">A listening game for blind and low-vision players on the M-VAVE FM-1 pocket synthesizer. Hear a melody, play it back, watch it grow.</p>
-      <p>Free and open source, by Orion-Musica, part of Beyond Presets. Formerly called Echo Ludwig; Ludwig is still its voice. Experimental: the first builds are being tested now.</p>
+      <p class="tag">A music game you play by listening.</p>
+      <p class="lead">For blind and low-vision players, and anyone who likes to train their ears. Hear a melody on the M-VAVE FM-1 pocket synthesizer, play it back, watch it grow.</p>
+      <p>Free and open source, from Beyond Presets. Formerly called Echo Ludwig; Ludwig is still its voice.</p>
+      <div class="big-links"><a href="play/">Play in your browser</a><a href="install/">Install on your FM-1</a></div>
     </section>
 
   </div>
@@ -58,6 +60,9 @@
         <li><a href="#music">The music</a></li>
         <li><a href="#try">Play in your browser</a></li>
         <li><a href="#install">Install on the FM-1</a></li>
+        <li><a href="#story">Who made it, and how</a></li>
+        <li><a href="#label">Honest label</a></li>
+        <li><a href="#yours">Make it yours</a></li>
         <li><a href="#statement">Accessibility of this website</a></li>
       </ul>
     </nav>
@@ -155,10 +160,55 @@
       <div class="big-links"><a href="install/">Open the installer</a><a href="https://github.com/beyondpresets/all-ears-fm1">Source code on GitHub</a></div>
     </section>
 
+    <section data-read aria-labelledby="story">
+      <h2 id="story">Who made it, and how</h2>
+      <p class="tag">“A music game should work with your eyes closed.”</p>
+      <div class="cards">
+        <div><h3>What Beyond Presets did</h3><p>The idea of making the FM-1 useful to people who cannot see its screen, the direction of the game and the final say on what stays.</p></div>
+        <div><h3>What Claude did</h3><p>The game, the small speaking voice, the sounds, the lights and a test that plays a whole record.</p></div>
+        <div><h3>What only players can do</h3><p>Tell us if it works for them. AI wrote the code, but it can't judge how the game feels to play.</p></div>
+      </div>
+    </section>
+
+    <section data-read aria-labelledby="label">
+      <h2 id="label">Honest label</h2>
+      <p>All Ears is experimental. The first builds have run on very few devices, and it has not yet been tested by blind players. If you try it, your experience matters more than our guesses. Tell us what was confusing, slow or missing.</p>
+      <div class="big-links"><a href="https://discord.gg/8esPephVc">Tell us on Discord</a><a href="https://github.com/beyondpresets/all-ears-fm1/issues">Report a problem on GitHub</a></div>
+    </section>
+
+    <section data-read aria-labelledby="yours" class="band fire" style="margin-top:3rem">
+      <h2 id="yours">Now make it yours</h2>
+      <p>All Ears is open source, so nothing in it is final. You don't need to know how to program. You need one thing you want to hear differently.</p>
+      <ol>
+        <li><strong>Catch the wish.</strong> One sentence about one thing.</li>
+        <li><strong>Take a copy.</strong> Choose Fork on <a href="https://github.com/beyondpresets/all-ears-fm1">GitHub</a>. It's free and you can't break ours.</li>
+        <li><strong>Ask an AI for one change.</strong> Use the prompt below. Claude Code and similar tools can work in your copy directly.</li>
+        <li><strong>Let GitHub build it.</strong> Switch on Actions in your copy. When the change reaches your main branch, it builds the firmware and an installer to download.</li>
+        <li><strong>Listen, then decide.</strong> Back up, install and trust your ears.</li>
+      </ol>
+      <h3>Your first prompt</h3>
+      <pre class="prompt" id="prompt" tabindex="0" aria-label="Example prompt">I'm a musician, not a programmer. All Ears is open-source firmware for the M-VAVE FM-1 synth:
+https://github.com/beyondpresets/all-ears-fm1
+
+I want to change one thing: <mark>[add one more traditional melody to the House crate]</mark>.
+
+Read the README first. Tell me in plain words where this lives and what could go wrong. Then make only that change, run the PC test in echo/host and tell me what to listen for on the device. If it does not fit in the FM-1's memory, say so before you remove anything.</pre>
+      <p><button type="button" id="copy">Copy prompt</button></p>
+      <p>Swap the words in brackets for your own wish. First versions often fail. That's normal, and it's what the community is for.</p>
+    </section>
+
+    <section data-read aria-labelledby="more">
+      <h2 id="more">Beyond Presets</h2>
+      <p>We're producers building our own tools with the help of AI, and we share the prompts and the mistakes too. It's free, and beginners are welcome.</p>
+      <div class="big-links"><a href="https://discord.gg/8esPephVc">Join us on Discord</a><a href="https://beyondpresets.org/plugins/">See our free plugins</a></div>
+      <h3>More ideas for the same synth</h3>
+      <ul class="fam"><li><a href="https://beyondpresets.github.io/lost-hours-fm1/">Lost Hours</a><span>An eight-layer techno arranger</span></li><li><a href="https://beyondpresets.github.io/heavy-hands-fm1/">Heavy Hands</a><span>A drum machine with four kits</span></li><li><a href="https://beyondpresets.github.io/burnt-toast-fm1/">Burnt Toast</a><span>Four musical kitchen timers</span></li><li><a href="https://beyondpresets.github.io/carried-away-fm1/">Carried Away</a><span>A melody that answers you</span></li></ul>
+    </section>
+
     <section data-read aria-labelledby="statement">
       <h2 id="statement">Accessibility of this website</h2>
       <p>This website aims to meet WCAG 2.2 level AA. It works with a keyboard and with screen readers, has no flashing and no sound until you ask for it, and lets you change text size, colours and spacing above. Your choices are remembered on this device.</p>
-      <p>It has not yet been tested by blind users. If something does not work for you, please tell us on GitHub in the issues section of the project. Your report helps the next player.</p>
+      <p>If something does not work for you, please tell us on GitHub in the issues section of the project. Your report helps the next player.</p>
       <div class="big-links"><a href="https://github.com/beyondpresets/all-ears-fm1/issues">Report a problem</a></div>
     </section>
   </div>
@@ -260,6 +310,11 @@ readBtn.addEventListener('click', () => {
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (reading) { stopReading(); say('Reading stopped'); } if (ludwigOn) { stopLudwig(); say('Ludwig stopped'); } } });
 }
+</script>
+<script>
+(function(){var b=document.getElementById('copy');if(!b)return;b.addEventListener('click',function(){var p=document.getElementById('prompt'),t=p.textContent;function ok(){b.textContent='Copied';if(typeof say==='function')say('Prompt copied');setTimeout(function(){b.textContent='Copy prompt'},2000)}
+function pick(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now copy it'}
+if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,pick);else pick()})})();
 </script>
 </body>
 </html>

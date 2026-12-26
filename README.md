@@ -1,9 +1,10 @@
-# Echo Ludwig
+# All Ears
 
-An audio-first echo game for blind players on the **M-VAVE FM-1**, by BULØKE.
+An audio-first echo game for blind players on the **M-VAVE FM-1**, by Orion-Musica, part of Beyond Presets.
 Hear a melody, play it back, watch it grow. 25 public-domain classics remixed as chiptune, house,
 trance, electro and hard techno. Spoken menus via a tiny built-in speech synth (LUDWIG VOICE),
-sound icons and light waves.
+sound icons and light waves. Formerly called Echo Ludwig; Ludwig is still its voice.
+The screen uses the **Fala 240** style of Beyond Presets: one large word and an icon on a bright field.
 
 [![build](https://github.com/orion-musica/Echo-Ludwig-FM-1/actions/workflows/build.yml/badge.svg)](https://github.com/orion-musica/Echo-Ludwig-FM-1/actions/workflows/build.yml)
 
@@ -19,6 +20,7 @@ sound icons and light waves.
 | Path | What |
 | --- | --- |
 | `app/echo/` | the game: logic, speech synth, groove synth, light effects, screen, FM-1 adapter |
+| `app/fala/`, `tools/fala/` | the Fala 240 drawing code, its letters and icons (`make.sh` rebuilds them) |
 | `app/screen.c`, `app/audio_output.c` | two small hooks (`ECHO_LUDWIG` in `app/echo/echo_fm1.h`) |
 | `echo/data/` | melodies, vocabulary, phonemes, spoken phrases — plain text |
 | `echo/tools/gen_data.py` | turns `echo/data/` into `app/echo/echo_data.h` (run after any data change) |

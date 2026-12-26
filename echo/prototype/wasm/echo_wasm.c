@@ -1,4 +1,4 @@
-/* ECHO LUDWIG - WebAssembly glue: the browser canvas runs the very same
+/* ALL EARS - WebAssembly glue: the browser canvas runs the very same
  * game, speech and synth code as the FM-1 firmware. */
 #include <stddef.h>
 #include <stdint.h>

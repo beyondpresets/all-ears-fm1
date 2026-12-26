@@ -1,4 +1,4 @@
-/* ECHO LUDWIG - portability shims shared by every echo_*.c file.
+/* ALL EARS - portability shims shared by every echo_*.c file.
  * On the FM-1 the SDK header supplies FM1_AUDIO_CODE / FM1_AUDIO_DATA
  * (code and tables that must stay in RAM for the audio interrupt).
  * The host test build defines FM1_HOST_TEST and gets empty macros. */

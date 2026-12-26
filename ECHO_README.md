@@ -1,7 +1,7 @@
-# Echo Ludwig — player notes
+# All Ears — player notes
 
-Echo Ludwig is an echo game for blind players on the M-VAVE FM-1. Ludwig speaks every menu;
-the screen stays black with one small white message for sighted helpers.
+All Ears is an echo game for blind players on the M-VAVE FM-1. Ludwig speaks every menu;
+the screen shows one large word and an icon on a bright field for sighted helpers.
 
 ## How to play
 

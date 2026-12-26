@@ -1,6 +1,6 @@
-# Echo Ludwig: build the firmware and the installer site in the cloud (GitHub Actions).
+# All Ears: build the firmware and the installer site in the cloud (GitHub Actions).
 # Runs on every push to main, or by hand: Actions > build > Run workflow.
-# Result: the "Echo Ludwig" download (firmware, installer, checksum) and, if GitHub Pages
+# Result: the "All Ears" download (firmware, installer, checksum) and, if GitHub Pages
 # is set to "GitHub Actions", the live site with a ready installer.
 name: build
 
@@ -24,7 +24,7 @@ jobs:
         timeout-minutes: 40
         run: ./tools/ci/Install-JieLi.ps1
 
-      - name: Build Echo Ludwig (firmware + installer + site)
+      - name: Build All Ears (firmware + installer + site)
         shell: pwsh
         timeout-minutes: 30
         run: |

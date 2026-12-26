@@ -1,4 +1,4 @@
-/* ECHO LUDWIG - light effects for sighted and low-vision players:
+/* ALL EARS - light effects for sighted and low-vision players:
  *  - a light wave that runs left and right from the pressed control across
  *    every button and key LED;
  *  - a short white flash of the whole screen on every press.

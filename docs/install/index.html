@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install Echo Ludwig on the M-VAVE FM-1</title>
-<meta name="description" content="Install Echo Ludwig, a free listening game for blind and low-vision players, on the M-VAVE FM-1 from your browser. Requirements, steps, files and the way back to stock firmware.">
+<title>Install All Ears on the M-VAVE FM-1</title>
+<meta name="description" content="Install All Ears, a free listening game for blind and low-vision players, on the M-VAVE FM-1 from your browser. Requirements, steps, files and the way back to stock firmware.">
 <meta name="color-scheme" content="dark light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Asimovian&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <script>
 /* Apply saved display choices before the page paints (no flash of the wrong theme). */
 try { const s = JSON.parse(localStorage.getItem('echo-site') || '{}');
@@ -19,13 +19,14 @@ try { const s = JSON.parse(localStorage.getItem('echo-site') || '{}');
 </script>
 
 <style>
-/* VOICE: calm, plain, spoken first. IDEA: the FM-1's black screen with one small white message.
-   PICTURE: that screen, drawn large. COLOUR: black and white; one focus yellow that is never decoration.
-   TYPE: Atkinson Hyperlegible (made by the Braille Institute for low vision). LAYOUT: one reading column. */
-:root{--bg:#000;--ink:#fff;--quiet:#c8c8c8;--line:#5a5a5a;--focus:#ffd400;--card:#111}
-html.t-light{--bg:#fff;--ink:#000;--quiet:#333;--line:#767676;--focus:#0047ff;--card:#f2f2f2}
-html.t-yellow{--bg:#000;--ink:#ffeb3b;--quiet:#ffe866;--line:#ffeb3b;--focus:#fff;--card:#141400}
-@media (prefers-color-scheme: light){html.t-auto{--bg:#fff;--ink:#000;--quiet:#333;--line:#767676;--focus:#0047ff;--card:#f2f2f2}}
+/* VOICE: calm, plain, spoken first. IDEA: the FM-1's bright screen with one large word.
+   COLOUR: the Beyond Presets ink, cream, yellow and lime; the high-contrast choices stay pure black, white and yellow.
+   TYPE: Asimovian for the name and the main titles, Atkinson Hyperlegible (Braille Institute) for all reading text. */
+:root{--bg:#2f2d28;--ink:#fffcf0;--quiet:#d9d5c6;--line:#7d796d;--focus:#eefc57;--card:#3b3933;--hi:#eefc57;--hi-ink:#2f2d28}
+html.t-dark{--bg:#000;--ink:#fff;--quiet:#c8c8c8;--line:#5a5a5a;--focus:#ffd400;--card:#111;--hi:#fff;--hi-ink:#000}
+html.t-light{--bg:#fff;--ink:#000;--quiet:#333;--line:#767676;--focus:#0047ff;--card:#f2f2f2;--hi:#000;--hi-ink:#fff}
+html.t-yellow{--bg:#000;--ink:#ffeb3b;--quiet:#ffe866;--line:#ffeb3b;--focus:#fff;--card:#141400;--hi:#ffeb3b;--hi-ink:#000}
+@media (prefers-color-scheme: light){html.t-auto{--bg:#fffcf0;--ink:#2f2d28;--quiet:#4a4740;--line:#767265;--focus:#0047ff;--card:#fff;--hi:#2f2d28;--hi-ink:#eefc57}}
 html.s-1{font-size:112.5%}html.s-2{font-size:150%}html.s-3{font-size:200%}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',Verdana,Arial,sans-serif;line-height:1.6;overflow-x:clip}
@@ -41,7 +42,7 @@ a:hover{text-decoration-thickness:4px}
 header{border-bottom:2px solid var(--line);padding:1.25rem 0}
 .voice{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 button,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:.5rem;min-height:3rem;padding:.5rem 1rem;cursor:pointer}
-button.primary{background:var(--ink);color:var(--bg);font-weight:700}
+button.primary{background:var(--hi);color:var(--hi-ink);border-color:var(--ink);font-weight:700}
 button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 details.opts{margin-top:1rem}
 details.opts summary{cursor:pointer;font-weight:700;min-height:2.75rem;display:flex;align-items:center}
@@ -53,7 +54,8 @@ input[type=radio],input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:v
 .caption{margin-top:1rem;border-left:4px solid var(--ink);padding:.25rem 0 .25rem 1rem;font-size:1.15rem;min-height:2.5rem}
 .caption:empty{display:none}
 main{padding:2rem 0 3rem}
-h1{font-size:2.6rem;line-height:1.1;margin:.5rem 0 .75rem}
+h1,.brand{font-family:'Asimovian','Atkinson Hyperlegible',Verdana,sans-serif;font-weight:400}
+h1{font-size:3.4rem;line-height:1.1;margin:.5rem 0 .75rem}
 h2{font-size:1.6rem;line-height:1.2;margin:3rem 0 .75rem;padding-top:1rem;border-top:2px solid var(--line)}
 h3{font-size:1.2rem;margin:1.5rem 0 .25rem}
 .lead{font-size:1.3rem}
@@ -85,7 +87,7 @@ ol.steps li::before{content:counter(step);display:inline-grid;place-items:center
 ol.steps svg{display:block;width:3rem;height:3rem;margin:.6rem 0 .4rem;color:var(--ink)}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem;margin:1.5rem 0}
 .shots figure{margin:0;text-align:center}
-.shots img{display:block;width:100%;aspect-ratio:5/3;image-rendering:pixelated;background:#000;border:2px solid var(--line);border-radius:.75rem}
+.shots img{display:block;width:100%;height:auto;border-radius:1rem}
 .shots figcaption{margin-top:.5rem;color:var(--quiet)}
 .crates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1.25rem;margin-top:1.5rem}
 .crate{background:var(--card);border:2px solid var(--line);border-radius:1rem;overflow:hidden}
@@ -94,13 +96,13 @@ ol.steps svg{display:block;width:3rem;height:3rem;margin:.6rem 0 .4rem;color:var
 .c1{--a:#4be3a4}.c2{--a:#ff8a3d}.c3{--a:#7aa7ff}.c4{--a:#ff5ce1}.c5{--a:#ff4040}
 html.t-yellow .crate{--a:#ffeb3b}
 .ears{display:block;width:100%;max-width:30rem;height:auto;margin:1.5rem auto;color:var(--ink)}
-@media (max-width:600px){h1{font-size:2rem}.voice button{width:100%}th,td{padding:.5rem}}
+@media (max-width:600px){h1{font-size:2.6rem}.voice button{width:100%}th,td{padding:.5rem}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media (forced-colors:active){button.primary,button[aria-pressed="true"]{forced-color-adjust:auto}}
 /* ---- site navigation, shared by every page ---- */
 nav.site{border-bottom:2px solid var(--line)}
 .navrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-top:.6rem;padding-bottom:.6rem}
-.brand{font-weight:700;font-size:1.15rem;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem}
+.brand{font-size:1.5rem;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem}
 nav.site ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:0;padding:0}
 nav.site li a{display:inline-flex;align-items:center;min-height:2.75rem}
 nav.site a[aria-current="page"]{text-decoration-thickness:4px;font-weight:700}
@@ -116,7 +118,7 @@ nav.site a[aria-current="page"]{text-decoration-thickness:4px;font-weight:700}
 .checks li.ok .mark{background:var(--ink);color:var(--bg)}
 dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.35rem 1rem;margin:.5rem 0}
 dl.facts dt{font-weight:700}dl.facts dd{margin:0;overflow-wrap:anywhere}
-a.button{display:inline-flex;align-items:center;min-height:3.25rem;padding:.6rem 1.4rem;border-radius:.5rem;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+a.button{display:inline-flex;align-items:center;min-height:3.25rem;padding:.6rem 1.4rem;border-radius:.5rem;background:var(--hi);color:var(--hi-ink);font-weight:700;text-decoration:none;border:2px solid var(--ink)}
 a.button[aria-disabled="true"]{background:transparent;color:var(--quiet);border-style:dashed;pointer-events:none}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem;margin:1rem 0}
 .cards > *{background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:1rem 1.1rem}
@@ -132,7 +134,7 @@ a.cardlink h3{text-decoration:underline;text-decoration-thickness:2px;text-under
 <a class="skip" href="#main">Skip to content</a>
 <nav class="site" aria-label="Site">
   <div class="wrap navrow">
-    <a class="brand" href="../"><span aria-hidden="true">&#9835;</span> Echo Ludwig</a>
+    <a class="brand" href="../"><span aria-hidden="true">&#9835;</span> All Ears</a>
     <ul>
       <li><a href="../">Home</a></li>
       <li><a href="../play/">Play</a></li>
@@ -174,9 +176,9 @@ a.cardlink h3{text-decoration:underline;text-decoration-thickness:2px;text-under
 
 <main id="main" tabindex="-1">
   <div class="wrap">
-    <h1>Install Echo Ludwig</h1>
+    <h1>Install All Ears</h1>
     <p class="lead">Put the game on your M-VAVE FM-1 from the browser, over a USB cable. No drivers, no apps. About five minutes.</p>
-    <div class="note" role="note"><strong>Experimental</strong>Echo Ludwig is new and has been tested on very few devices. Back up first, and keep the FM-1 powered and connected until the installer says it is done. The original firmware is built into the installer, so you can always go back.</div>
+    <div class="note" role="note"><strong>Experimental</strong>All Ears is new and has been tested on very few devices. Back up first, and keep the FM-1 powered and connected until the installer says it is done. The original firmware is built into the installer, so you can always go back.</div>
 
     <section aria-labelledby="install">
       <h2 id="install">Installer</h2>
@@ -223,11 +225,11 @@ a.cardlink h3{text-decoration:underline;text-decoration-thickness:2px;text-under
     <section aria-labelledby="steps">
       <h2 id="steps">Steps</h2>
       <ol class="steps">
-        <li><h3>Back up</h3><p>Export the projects, voices and samples you want to keep in the M-VAVE workbench. Echo Ludwig keeps its progress in the storage place of <strong>project slot 15</strong>. Close DAWs and other MIDI apps.</p></li>
+        <li><h3>Back up</h3><p>Export the projects, voices and samples you want to keep in the M-VAVE workbench. All Ears keeps its progress in the storage place of <strong>project slot 15</strong>. Close DAWs and other MIDI apps.</p></li>
         <li><h3>Connect</h3><p>Switch the FM-1 on, plug in the cable, choose <strong>Start the installer</strong>, then <strong>Connect device</strong>. Allow MIDI and SysEx.</p></li>
         <li><h3>First time from V15</h3><p>The installer finds <code>FM-1_015</code>. Choose <strong>Enable force flash and reconnect</strong>. Nothing is written yet. Coming from FM1 Open? Skip this step.</p></li>
         <li><h3>Install</h3><p>Tick the backup confirmation, choose <strong>Force flash</strong> or <strong>Install</strong>, and accept the warning. Do not unplug while it writes.</p></li>
-        <li><h3>Play</h3><p>Wait for the sample check to finish. The FM-1 restarts and Ludwig says “Welcome to Echo Ludwig”.</p></li>
+        <li><h3>Play</h3><p>Wait for the sample check to finish. The FM-1 restarts and Ludwig says “Welcome to All Ears”.</p></li>
       </ol>
       <p>The installer page itself comes from FM1 Open and looks different from this website. If it is hard to use with your screen reader, ask a sighted friend for these few steps; after that, the game speaks for itself.</p>
     </section>
@@ -236,7 +238,7 @@ a.cardlink h3{text-decoration:underline;text-decoration-thickness:2px;text-under
       <h2 id="files">Files</h2>
       <p>Everything is open. Check the firmware against its SHA-256 before installing by hand.</p>
       <div class="cards">
-        <a class="cardlink" href="flasher.html"><h3>Web installer</h3><p>One HTML file with Echo Ludwig and the original V15 inside. Save it to install offline.</p></a>
+        <a class="cardlink" href="flasher.html"><h3>Web installer</h3><p>One HTML file with All Ears and the original V15 inside. Save it to install offline.</p></a>
         <a class="cardlink" href="../downloads/EchoLudwig.fwsc"><h3>EchoLudwig.fwsc</h3><p>The firmware package on its own.</p></a>
         <a class="cardlink" href="../downloads/SHA256SUMS.txt"><h3>SHA256SUMS</h3><p>Checksum of the firmware package.</p></a>
         <a class="cardlink" href="../downloads/ECHO_README.md"><h3>Player notes</h3><p>Controls, modes and storage, as plain text.</p></a>
@@ -247,7 +249,7 @@ a.cardlink h3{text-decoration:underline;text-decoration-thickness:2px;text-under
     <section aria-labelledby="stock">
       <h2 id="stock">Back to the original firmware</h2>
       <p>Changed your mind? Open the installer and choose <strong>Restore original V15</strong>. It installs the original firmware and restores all 128 factory voices.</p>
-      <div class="note" role="note"><strong>Progress</strong>The original firmware does not keep Echo Ludwig's stars and settings. To come back to Echo Ludwig later, use force flash again.</div>
+      <div class="note" role="note"><strong>Progress</strong>The original firmware does not keep All Ears's stars and settings. To come back to All Ears later, use force flash again.</div>
     </section>
 
     <section aria-labelledby="help" class="faq">
@@ -255,15 +257,15 @@ a.cardlink h3{text-decoration:underline;text-decoration-thickness:2px;text-under
       <details><summary>The browser does not find the FM-1</summary><p>Close other MIDI apps and installer tabs, switch the FM-1 off and on, reconnect the cable and choose Connect again. Connection details in the installer show which MIDI ports the browser found.</p></details>
       <details><summary>The start button does not work</summary><p>The ready check above says why. Wrong browser: use Chrome or Edge on a computer; Safari, Firefox and phones cannot talk to MIDI devices. Opened as a file: run <code>OPEN-SITE.bat</code> so the page runs on localhost.</p></details>
       <details><summary>The update stopped halfway</summary><p>Keep the cable in, switch the FM-1 off and on, reconnect and run the installer again with force flash.</p></details>
-      <details><summary>It says NOT BUILT</summary><p>The firmware has to be compiled once. On Windows run <code>INSTALL-ECHO.bat</code> in the project folder. It builds Echo Ludwig and opens this page on <code>http://localhost:8766</code>.</p></details>
-      <details><summary>Will I lose my projects?</summary><p>An update with the same storage layout keeps valid project slots and the sample bank; Echo Ludwig uses slot 15 for its progress. Switching from V15 does not keep them. Back up either way.</p></details>
+      <details><summary>It says NOT BUILT</summary><p>The firmware has to be compiled once. On Windows run <code>INSTALL-ECHO.bat</code> in the project folder. It builds All Ears and opens this page on <code>http://localhost:8766</code>.</p></details>
+      <details><summary>Will I lose my projects?</summary><p>An update with the same storage layout keeps valid project slots and the sample bank; All Ears uses slot 15 for its progress. Switching from V15 does not keep them. Back up either way.</p></details>
     </section>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Echo Ludwig by BULØKE. Code written together with Claude. Built on FM1 Open by M-VAVE; not affiliated with M-VAVE. GPL-3.0 licence.</p>
+    <p>All Ears by Orion-Musica, part of Beyond Presets. Code written together with Claude. Built on FM1 Open by M-VAVE; not affiliated with M-VAVE. GPL-3.0 licence.</p>
     <p><a href="../#statement">Accessibility of this website</a> · <a href="https://github.com/orion-musica/Echo-Ludwig-FM-1/issues">Report a problem</a></p>
   </div>
 </footer>

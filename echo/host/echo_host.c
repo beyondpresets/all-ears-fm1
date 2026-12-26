@@ -1,4 +1,4 @@
-/* ECHO LUDWIG - host test: runs the real game code on a PC with a
+/* ALL EARS - host test: runs the real game code on a PC with a
  * scripted "player", writes the audio to a WAV file and logs the screen.
  *   make -C firmware/host && ./firmware/host/echo_host out.wav            */
 #include <stdio.h>

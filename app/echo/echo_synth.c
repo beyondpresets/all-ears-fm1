@@ -1,4 +1,4 @@
-/* ECHO LUDWIG - groove synth (see echo_synth.h). */
+/* ALL EARS - groove synth (see echo_synth.h). */
 #include "echo_synth.h"
 #include "echo_speech.h"
 #include <string.h>

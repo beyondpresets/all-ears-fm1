@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Play Echo Ludwig in the browser</title>
-<meta name="description" content="Play Echo Ludwig, the listening game for blind and low-vision players, in your browser. Same code, voice and sounds as the M-VAVE FM-1 firmware.">
+<title>Play All Ears in the browser</title>
+<meta name="description" content="Play All Ears, the listening game for blind and low-vision players, in your browser. Same code, voice and sounds as the M-VAVE FM-1 firmware.">
 <meta name="color-scheme" content="dark light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Asimovian&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 %%PREFS_HEAD%%
 <style>
 %%CSS%%
 /* ---- the game ---- */
 .game{position:relative;width:min(100%,30rem);margin:1.5rem auto .75rem;background:#000;border:2px solid var(--line);border-radius:1rem;padding:1rem}
 .game:focus-visible{outline:4px solid var(--focus);outline-offset:4px}
-.game canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated}
+.game canvas{display:block;width:100%;aspect-ratio:1}
 .game #start{position:absolute;inset:1rem;width:calc(100% - 2rem);background:#000;color:#fff;border:2px solid #fff;font-size:1.25rem;font-weight:700}
 .game #start small{display:block;font-weight:400;font-size:1rem;color:#c8c8c8;margin-top:.4rem}
 .focus-hint{text-align:center;color:var(--quiet);min-height:1.6em}
@@ -41,10 +41,10 @@
 
 <main id="main" tabindex="-1">
   <div class="wrap">
-    <h1>Play Echo Ludwig</h1>
+    <h1>Play All Ears</h1>
     <p class="lead">The same game, voice and sounds as on the FM-1, running in your browser. Sound on, headphones if you can.</p>
 
-    <div id="game" class="game" tabindex="-1" role="application" aria-roledescription="game" aria-label="Echo Ludwig. Ludwig speaks every menu. Piano keys A W S E D F T G Y H U J K O L P. Arrows move, Enter selects, Escape goes back. Tab leaves the game.">
+    <div id="game" class="game" tabindex="-1" role="application" aria-roledescription="game" aria-label="All Ears. Ludwig speaks every menu. Piano keys A W S E D F T G Y H U J K O L P. Arrows move, Enter selects, Escape goes back. Tab leaves the game.">
       <canvas id="lcd" width="240" height="240" aria-hidden="true"></canvas>
       <button id="start">Start the game<small>Sound on. Ludwig will speak.</small></button>
     </div>

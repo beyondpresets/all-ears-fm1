@@ -338,3 +338,5 @@ controls K AX N T R OW1 L Z
 give G IH1 V
 much M AH1 CH
 own OW1 N
+all AO1 L
+ears IH1 R Z

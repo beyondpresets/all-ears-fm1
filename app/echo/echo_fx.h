@@ -1,4 +1,4 @@
-/* ECHO LUDWIG - light wave over the LEDs and a white screen flash on presses. */
+/* ALL EARS - light wave over the LEDs and a white screen flash on presses. */
 #pragma once
 #include "echo_port.h"
 enum { FX_OFF, FX_WAVE, FX_WAVE_FLASH };

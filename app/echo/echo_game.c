@@ -1,4 +1,4 @@
-/* ECHO LUDWIG - game logic (menus by sound, echo rounds, rewards). */
+/* ALL EARS (formerly ECHO LUDWIG) - game logic (menus by sound, echo rounds, rewards). */
 #include "echo_game.h"
 #include "echo_speech.h"
 #include "echo_synth.h"
@@ -128,6 +128,15 @@ void echo_game_message(unsigned *icon, const char **a, const char **b, unsigned 
     *serial = msg_serial + (sv.screen ? 0u : 0x8000u);
     if (!sv.screen) { *icon = IC_NONE; *a = *b = empty; return; }
     *icon = msg_icon; *a = line1; *b = line2;
+}
+/* What the colour of the screen says about the message. */
+unsigned echo_game_mood(void)
+{
+    if (screen == SCR_BOOT) return ECHO_MOOD_START;
+    if (msg_icon == IC_CROSS || msg_icon == IC_LOCK) return ECHO_MOOD_MISS;
+    if (msg_icon == IC_CHECK || msg_icon == IC_STAR) return ECHO_MOOD_NOW;
+    if (screen == SCR_GAME) return msg_icon == IC_KEYS || msg_icon == IC_BOLT ? ECHO_MOOD_NOW : msg_icon == IC_EAR ? ECHO_MOOD_LISTEN : ECHO_MOOD_MENU;
+    return ECHO_MOOD_MENU;
 }
 static void led_key(int key)
 {
@@ -708,7 +717,7 @@ void echo_game_init(uint32_t t)
         sv = loaded;
     sp_init(); syn_init(); fx_init(); apply_settings();
     screen = SCR_BOOT;
-    show(IC_NOTE, "ECHO LUDWIG", "A LISTENING GAME");
+    show(IC_NOTE, "ALL EARS", "BEYOND PRESETS");
     syn_earcon(EAR_UNLOCK, 0);
     say(echo_phrases[P_BOOT]);
     if (!sv.welcomed) { say_more(echo_phrases[P_HELP_1]); say_more(menu_help()); sv.welcomed = 1; store(); }

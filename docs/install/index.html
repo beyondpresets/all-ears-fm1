@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install Echo Ludwig on the M-VAVE FM-1</title>
-<meta name="description" content="Install Echo Ludwig, a free listening game for blind and low-vision players, on the M-VAVE FM-1 from your browser. Requirements, steps, files and the way back to stock firmware.">
+<title>Install All Ears on the M-VAVE FM-1</title>
+<meta name="description" content="Install All Ears, a free listening game for blind and low-vision players, on the M-VAVE FM-1 from your browser. Requirements, steps, files and the way back to stock firmware.">
 <meta name="color-scheme" content="dark light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Asimovian&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <script>
 /* Apply saved display choices before the page paints (no flash of the wrong theme). */
 try { const s = JSON.parse(localStorage.getItem('echo-site') || '{}');
@@ -19,13 +19,14 @@ try { const s = JSON.parse(localStorage.getItem('echo-site') || '{}');
 </script>
 
 <style>
-/* VOICE: calm, plain, spoken first. IDEA: the FM-1's black screen with one small white message.
-   PICTURE: that screen, drawn large. COLOUR: black and white; one focus yellow that is never decoration.
-   TYPE: Atkinson Hyperlegible (made by the Braille Institute for low vision). LAYOUT: one reading column. */
-:root{--bg:#000;--ink:#fff;--quiet:#c8c8c8;--line:#5a5a5a;--focus:#ffd400;--card:#111}
-html.t-light{--bg:#fff;--ink:#000;--quiet:#333;--line:#767676;--focus:#0047ff;--card:#f2f2f2}
-html.t-yellow{--bg:#000;--ink:#ffeb3b;--quiet:#ffe866;--line:#ffeb3b;--focus:#fff;--card:#141400}
-@media (prefers-color-scheme: light){html.t-auto{--bg:#fff;--ink:#000;--quiet:#333;--line:#767676;--focus:#0047ff;--card:#f2f2f2}}
+/* VOICE: calm, plain, spoken first. IDEA: the FM-1's bright screen with one large word.
+   COLOUR: the Beyond Presets ink, cream, yellow and lime; the high-contrast choices stay pure black, white and yellow.
+   TYPE: Asimovian for the name and the main titles, Atkinson Hyperlegible (Braille Institute) for all reading text. */
+:root{--bg:#2f2d28;--ink:#fffcf0;--quiet:#d9d5c6;--line:#7d796d;--focus:#eefc57;--card:#3b3933;--hi:#eefc57;--hi-ink:#2f2d28;--sun:#fcd757;--fire:#fc7a57;--on:#2f2d28}
+html.t-dark{--bg:#000;--ink:#fff;--quiet:#c8c8c8;--line:#5a5a5a;--focus:#ffd400;--card:#111;--hi:#fff;--hi-ink:#000;--sun:var(--card);--fire:var(--card);--on:var(--ink)}
+html.t-light{--bg:#fff;--ink:#000;--quiet:#333;--line:#767676;--focus:#0047ff;--card:#f2f2f2;--hi:#000;--hi-ink:#fff;--sun:var(--card);--fire:var(--card);--on:var(--ink)}
+html.t-yellow{--bg:#000;--ink:#ffeb3b;--quiet:#ffe866;--line:#ffeb3b;--focus:#fff;--card:#141400;--hi:#ffeb3b;--hi-ink:#000;--sun:var(--card);--fire:var(--card);--on:var(--ink)}
+@media (prefers-color-scheme: light){html.t-auto{--bg:#fffcf0;--ink:#2f2d28;--quiet:#4a4740;--line:#767265;--focus:#0047ff;--card:#fff;--hi:#2f2d28;--hi-ink:#eefc57}}
 html.s-1{font-size:112.5%}html.s-2{font-size:150%}html.s-3{font-size:200%}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',Verdana,Arial,sans-serif;line-height:1.6;overflow-x:clip}
@@ -41,7 +42,7 @@ a:hover{text-decoration-thickness:4px}
 header{border-bottom:2px solid var(--line);padding:1.25rem 0}
 .voice{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
 button,select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:.5rem;min-height:3rem;padding:.5rem 1rem;cursor:pointer}
-button.primary{background:var(--ink);color:var(--bg);font-weight:700}
+button.primary{background:var(--hi);color:var(--hi-ink);border-color:var(--ink);font-weight:700}
 button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 details.opts{margin-top:1rem}
 details.opts summary{cursor:pointer;font-weight:700;min-height:2.75rem;display:flex;align-items:center}
@@ -53,7 +54,8 @@ input[type=radio],input[type=checkbox]{width:1.4rem;height:1.4rem;accent-color:v
 .caption{margin-top:1rem;border-left:4px solid var(--ink);padding:.25rem 0 .25rem 1rem;font-size:1.15rem;min-height:2.5rem}
 .caption:empty{display:none}
 main{padding:2rem 0 3rem}
-h1{font-size:2.6rem;line-height:1.1;margin:.5rem 0 .75rem}
+h1,.brand{font-family:'Asimovian','Atkinson Hyperlegible',Verdana,sans-serif;font-weight:400}
+h1{font-size:3.4rem;line-height:1.1;margin:.5rem 0 .75rem}
 h2{font-size:1.6rem;line-height:1.2;margin:3rem 0 .75rem;padding-top:1rem;border-top:2px solid var(--line)}
 h3{font-size:1.2rem;margin:1.5rem 0 .25rem}
 .lead{font-size:1.3rem}
@@ -85,7 +87,7 @@ ol.steps li::before{content:counter(step);display:inline-grid;place-items:center
 ol.steps svg{display:block;width:3rem;height:3rem;margin:.6rem 0 .4rem;color:var(--ink)}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:1rem;margin:1.5rem 0}
 .shots figure{margin:0;text-align:center}
-.shots img{display:block;width:100%;aspect-ratio:5/3;image-rendering:pixelated;background:#000;border:2px solid var(--line);border-radius:.75rem}
+.shots img{display:block;width:100%;height:auto;border-radius:1rem}
 .shots figcaption{margin-top:.5rem;color:var(--quiet)}
 .crates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1.25rem;margin-top:1.5rem}
 .crate{background:var(--card);border:2px solid var(--line);border-radius:1rem;overflow:hidden}
@@ -94,13 +96,13 @@ ol.steps svg{display:block;width:3rem;height:3rem;margin:.6rem 0 .4rem;color:var
 .c1{--a:#4be3a4}.c2{--a:#ff8a3d}.c3{--a:#7aa7ff}.c4{--a:#ff5ce1}.c5{--a:#ff4040}
 html.t-yellow .crate{--a:#ffeb3b}
 .ears{display:block;width:100%;max-width:30rem;height:auto;margin:1.5rem auto;color:var(--ink)}
-@media (max-width:600px){h1{font-size:2rem}.voice button{width:100%}th,td{padding:.5rem}}
+@media (max-width:600px){h1{font-size:2.6rem}.voice button{width:100%}th,td{padding:.5rem}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 @media (forced-colors:active){button.primary,button[aria-pressed="true"]{forced-color-adjust:auto}}
 /* ---- site navigation, shared by every page ---- */
 nav.site{border-bottom:2px solid var(--line)}
 .navrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;padding-top:.6rem;padding-bottom:.6rem}
-.brand{font-weight:700;font-size:1.15rem;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem}
+.brand{font-size:1.5rem;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem}
 nav.site ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin:0;padding:0}
 nav.site li a{display:inline-flex;align-items:center;min-height:2.75rem}
 nav.site a[aria-current="page"]{text-decoration-thickness:4px;font-weight:700}
@@ -116,7 +118,7 @@ nav.site a[aria-current="page"]{text-decoration-thickness:4px;font-weight:700}
 .checks li.ok .mark{background:var(--ink);color:var(--bg)}
 dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.35rem 1rem;margin:.5rem 0}
 dl.facts dt{font-weight:700}dl.facts dd{margin:0;overflow-wrap:anywhere}
-a.button{display:inline-flex;align-items:center;min-height:3.25rem;padding:.6rem 1.4rem;border-radius:.5rem;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+a.button{display:inline-flex;align-items:center;min-height:3.25rem;padding:.6rem 1.4rem;border-radius:.5rem;background:var(--hi);color:var(--hi-ink);font-weight:700;text-decoration:none;border:2px solid var(--ink)}
 a.button[aria-disabled="true"]{background:transparent;color:var(--quiet);border-style:dashed;pointer-events:none}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem;margin:1rem 0}
 .cards > *{background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:1rem 1.1rem}
@@ -126,18 +128,31 @@ a.cardlink h3{text-decoration:underline;text-decoration-thickness:2px;text-under
 .faq details{border-bottom:2px solid var(--line);padding:.6rem 0}
 .faq summary{cursor:pointer;font-weight:700;min-height:2.75rem;display:flex;align-items:center}
 
+/* ---- Beyond Presets bands. The high-contrast choices turn them into plain cards. ---- */
+.names{display:inline-flex;align-items:center;gap:.6rem}.org{display:inline-flex;color:var(--ink);min-height:2.75rem;align-items:center}
+.band{background:var(--sun);color:var(--on);border-radius:1.5rem;padding:1.5rem 1.6rem;border:2px solid var(--on)}
+.band.fire{background:var(--fire)}.band a{color:var(--on)}.band h1,.band h2{margin-top:0;border:0;padding-top:0}
+.tag{font-size:1.5rem;font-weight:700;line-height:1.3;margin:0 0 1rem}
+.band :focus-visible{outline-color:var(--on)}
+.band .big-links a{border-color:var(--on);background:var(--on);color:var(--sun)}.band.fire .big-links a{color:var(--fire)}.band .big-links a:hover{background:transparent;color:var(--on)}
+.band .big-links a+a{background:transparent;color:var(--on)}
+.prompt{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:var(--bg);color:var(--ink);border:2px solid var(--on);border-radius:1rem;padding:1rem 1.1rem;margin:1rem 0}
+.prompt mark{background:var(--hi);color:var(--hi-ink);padding:0 .2em}
+.fam{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem 1.25rem}.fam a{font-weight:700;display:inline-flex;min-height:2.75rem;align-items:center}.fam span{display:block}
+section{scroll-margin-top:1rem}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="site" aria-label="Site">
   <div class="wrap navrow">
-    <a class="brand" href="../"><span aria-hidden="true">&#9835;</span> Echo Ludwig</a>
+    <span class="names"><a class="org" href="https://beyondpresets.org/" aria-label="Beyond Presets home"><svg width="44" height="44" viewBox="6 7 188 188" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M 146.4 106.2 C 148.1 110.1 150.3 113.5 152.9 116.1 C 156.7 120.0 160.7 121.9 165.0 121.9 C 168.9 121.9 172.0 120.3 174.4 117.1 C 177.3 113.2 178.6 107.8 178.3 101.0 C 176.8 100.8 175.6 99.6 175.6 98.1 L 175.6 87.8 C 175.6 86.1 176.9 84.8 178.5 84.8 L 191.1 84.8 C 192.7 84.8 194.0 86.1 194.0 87.8 L 194.0 98.1 C 194.0 99.5 192.9 100.7 191.6 100.9 C 191.9 110.7 189.8 118.7 185.1 125.0 C 180.0 131.8 173.3 135.2 165.0 135.2 C 157.0 135.2 149.8 132.0 143.4 125.4 C 139.5 121.4 136.4 116.6 134.0 110.9 C 132.7 111.0 131.5 111.1 130.1 111.2 C 131.0 115.5 132.4 119.2 134.3 122.1 C 136.0 124.8 139.3 128.0 144.0 131.6 C 148.6 135.2 152.0 138.3 153.9 140.9 C 157.0 145.2 158.9 150.2 159.6 156.2 C 161.1 156.3 162.3 157.6 162.3 159.1 L 162.3 169.4 C 162.3 171.0 161.0 172.3 159.4 172.3 L 146.9 172.3 C 145.2 172.3 143.9 171.0 143.9 169.4 L 143.9 159.1 C 143.9 157.7 144.9 156.5 146.2 156.2 C 145.7 153.3 144.7 150.8 143.2 148.8 C 142.0 147.2 139.6 145.0 135.9 142.1 C 130.0 137.6 125.7 133.3 123.1 129.3 C 119.9 124.4 117.8 118.3 116.6 111.2 L 114.6 111.2 C 115.3 114.8 116.5 118.4 118.2 122.1 C 121.0 128.4 122.6 134.3 122.9 139.8 C 124.4 140.0 125.5 141.2 125.5 142.8 L 125.5 153.1 C 125.5 154.7 124.2 156.0 122.6 156.0 L 110.1 156.0 C 108.5 156.0 107.1 154.7 107.1 153.1 L 107.1 142.8 C 107.1 141.3 108.2 140.1 109.6 139.9 C 109.3 136.2 108.1 132.1 106.1 127.6 C 103.6 122.1 102.0 116.6 101.1 111.2 L 98.9 111.2 C 98.0 116.6 96.4 122.1 93.9 127.6 C 91.9 132.1 90.7 136.2 90.4 139.9 C 91.8 140.1 92.8 141.3 92.8 142.8 L 92.8 153.1 C 92.8 154.7 91.5 156.0 89.9 156.0 L 77.4 156.0 C 75.8 156.0 74.5 154.7 74.5 153.1 L 74.5 142.8 C 74.5 141.2 75.6 140.0 77.1 139.8 C 77.4 134.3 79.0 128.4 81.8 122.1 C 83.5 118.4 84.7 114.8 85.4 111.2 L 83.4 111.2 C 82.2 118.3 80.1 124.4 76.9 129.3 C 74.3 133.3 70.0 137.6 64.1 142.1 C 60.4 145.0 58.0 147.2 56.8 148.8 C 55.3 150.8 54.3 153.3 53.8 156.2 C 55.1 156.5 56.1 157.7 56.1 159.1 L 56.1 169.4 C 56.1 171.0 54.7 172.3 53.1 172.3 L 40.6 172.3 C 39.0 172.3 37.7 171.0 37.7 169.4 L 37.7 159.1 C 37.7 157.6 38.9 156.3 40.4 156.2 C 41.1 150.2 43.0 145.2 46.1 140.9 C 48.0 138.3 51.4 135.2 56.0 131.6 C 60.7 128.0 64.0 124.8 65.7 122.1 C 67.6 119.2 69.0 115.5 69.9 111.2 C 68.5 111.1 67.2 111.0 66.0 110.9 C 63.6 116.6 60.5 121.4 56.6 125.4 C 50.2 132.0 43.0 135.2 35.0 135.2 C 26.7 135.2 20.0 131.8 14.9 125.0 C 10.2 118.7 8.1 110.7 8.4 100.9 C 7.0 100.7 6.0 99.5 6.0 98.1 L 6.0 87.8 C 6.0 86.1 7.3 84.8 8.9 84.8 L 21.5 84.8 C 23.1 84.8 24.4 86.1 24.4 87.8 L 24.4 98.1 C 24.4 99.6 23.2 100.8 21.7 101.0 C 21.4 107.8 22.7 113.2 25.6 117.1 C 28.0 120.3 31.1 121.9 35.0 121.9 C 39.3 121.9 43.3 120.0 47.1 116.1 C 49.7 113.5 51.9 110.1 53.6 106.2 C 49.3 102.9 46.9 97.8 46.9 90.8 L 46.9 60.1 C 46.9 30.8 70.7 7.0 100.0 7.0 C 129.3 7.0 153.1 30.8 153.1 60.1 L 153.1 90.8 C 153.1 97.8 150.7 102.9 146.4 106.2 Z M 106.1 68.3 C 106.1 76.8 113.0 83.6 121.5 83.6 C 129.9 83.6 136.8 76.8 136.8 68.3 C 136.8 64.3 135.2 60.7 132.7 57.9 C 132.9 58.3 133.0 58.7 133.0 59.1 C 133.0 59.5 132.9 60.0 132.7 60.4 C 132.5 60.8 132.3 61.1 132.0 61.4 L 125.8 67.6 C 125.5 67.9 125.2 68.1 124.8 68.3 C 124.4 68.5 123.9 68.6 123.5 68.6 C 123.1 68.6 122.6 68.5 122.2 68.3 C 121.8 68.1 121.5 67.9 121.2 67.6 C 120.8 67.3 120.6 66.9 120.4 66.5 C 120.3 66.1 120.2 65.7 120.2 65.2 C 120.2 64.8 120.3 64.4 120.4 64.0 C 120.6 63.6 120.8 63.2 121.2 62.9 L 127.3 56.8 C 127.6 56.4 127.9 56.2 128.4 56.0 C 128.8 55.9 129.2 55.8 129.6 55.8 C 129.9 55.8 130.2 55.8 130.4 55.9 C 127.9 54.1 124.8 53.0 121.5 53.0 C 113.0 53.0 106.1 59.8 106.1 68.3 Z M 63.2 68.3 C 63.2 76.8 70.1 83.6 78.5 83.6 C 87.0 83.6 93.9 76.8 93.9 68.3 C 93.9 64.3 92.3 60.7 89.8 57.9 C 90.0 58.3 90.0 58.7 90.0 59.1 C 90.0 59.5 90.0 60.0 89.8 60.4 C 89.6 60.8 89.4 61.1 89.1 61.4 L 82.9 67.6 C 82.6 67.9 82.3 68.1 81.9 68.3 C 81.4 68.5 81.0 68.6 80.6 68.6 C 80.1 68.6 79.7 68.5 79.3 68.3 C 78.9 68.1 78.5 67.9 78.2 67.6 C 77.9 67.3 77.7 66.9 77.5 66.5 C 77.3 66.1 77.3 65.7 77.3 65.2 C 77.3 64.8 77.3 64.4 77.5 64.0 C 77.7 63.6 77.9 63.2 78.2 62.9 L 84.4 56.8 C 84.7 56.4 85.0 56.2 85.4 56.0 C 85.9 55.9 86.3 55.8 86.7 55.8 C 87.0 55.8 87.3 55.8 87.5 55.9 C 85.0 54.1 81.9 53.0 78.5 53.0 C 70.1 53.0 63.2 59.8 63.2 68.3 Z M 104.1 17.2 C 104.1 16.7 104.0 16.1 103.8 15.6 C 103.6 15.1 103.3 14.7 102.9 14.3 C 102.5 13.9 102.1 13.6 101.6 13.4 C 101.1 13.2 100.5 13.1 100.0 13.1 C 99.5 13.1 98.9 13.2 98.4 13.4 C 97.9 13.6 97.5 13.9 97.1 14.3 C 96.7 14.7 96.4 15.1 96.2 15.6 C 96.0 16.1 95.9 16.7 95.9 17.2 L 95.9 33.6 C 95.9 34.1 96.0 34.6 96.2 35.1 C 96.4 35.6 96.7 36.1 97.1 36.4 C 97.5 36.8 97.9 37.1 98.4 37.3 C 98.9 37.5 99.5 37.6 100.0 37.6 C 100.5 37.6 101.1 37.5 101.6 37.3 C 102.1 37.1 102.5 36.8 102.9 36.4 C 103.3 36.1 103.6 35.6 103.8 35.1 C 104.0 34.6 104.1 34.1 104.1 33.6 Z M 91.6 89.4 C 91.3 89.3 91.0 89.2 90.6 89.2 C 90.3 89.3 90.0 89.4 89.7 89.5 C 89.4 89.6 89.1 89.9 88.9 90.1 C 88.7 90.4 88.5 90.6 88.4 91.0 C 88.3 91.3 88.2 91.6 88.3 92.0 C 88.3 92.3 88.4 92.6 88.5 92.9 C 88.6 93.2 88.9 93.5 89.1 93.7 C 96.4 100.2 103.6 100.2 110.9 93.7 C 111.1 93.5 111.3 93.2 111.5 92.9 C 111.6 92.6 111.7 92.3 111.7 92.0 C 111.8 91.6 111.7 91.3 111.6 91.0 C 111.5 90.6 111.3 90.4 111.1 90.1 C 110.9 89.9 110.6 89.6 110.3 89.5 C 110.0 89.4 109.7 89.3 109.3 89.2 C 109.0 89.2 108.7 89.3 108.4 89.4 C 108.0 89.5 107.7 89.7 107.5 89.9 C 102.5 94.3 97.5 94.3 92.5 89.9 C 92.2 89.7 92.0 89.5 91.6 89.4 Z M 180.4 82.2 L 180.4 77.8 C 180.4 77.2 180.9 76.7 181.5 76.7 L 188.1 76.7 C 188.7 76.7 189.2 77.2 189.2 77.8 L 189.2 82.2 C 189.2 82.8 188.7 83.3 188.1 83.3 L 181.5 83.3 C 180.9 83.3 180.4 82.8 180.4 82.2 Z M 11.9 76.7 L 18.5 76.7 C 19.1 76.7 19.6 77.2 19.6 77.8 L 19.6 82.2 C 19.6 82.8 19.1 83.3 18.5 83.3 L 11.9 83.3 C 11.3 83.3 10.8 82.8 10.8 82.2 L 10.8 77.8 C 10.8 77.2 11.3 76.7 11.9 76.7 Z M 87.0 164.1 L 80.3 164.1 C 79.7 164.1 79.2 163.6 79.2 163.0 L 79.2 158.6 C 79.2 158.0 79.7 157.5 80.3 157.5 L 87.0 157.5 C 87.6 157.5 88.1 158.0 88.1 158.6 L 88.1 163.0 C 88.1 163.6 87.6 164.1 87.0 164.1 Z M 120.8 158.6 L 120.8 163.0 C 120.8 163.6 120.3 164.1 119.7 164.1 L 113.0 164.1 C 112.4 164.1 111.9 163.6 111.9 163.0 L 111.9 158.6 C 111.9 158.0 112.4 157.5 113.0 157.5 L 119.7 157.5 C 120.3 157.5 120.8 158.0 120.8 158.6 Z M 157.5 179.3 C 157.5 179.9 157.0 180.4 156.4 180.4 L 149.8 180.4 C 149.2 180.4 148.7 179.9 148.7 179.3 L 148.7 174.9 C 148.7 174.3 149.2 173.8 149.8 173.8 L 156.4 173.8 C 157.0 173.8 157.5 174.3 157.5 174.9 Z M 50.2 180.4 L 43.6 180.4 C 43.0 180.4 42.5 179.9 42.5 179.3 L 42.5 174.9 C 42.5 174.3 43.0 173.8 43.6 173.8 L 50.2 173.8 C 50.8 173.8 51.3 174.3 51.3 174.9 L 51.3 179.3 C 51.3 179.9 50.8 180.4 50.2 180.4 Z M 182.6 64.2 L 187.0 64.2 L 189.2 70.5 L 180.4 70.5 Z M 19.6 70.5 L 10.8 70.5 L 13.0 64.2 L 17.4 64.2 Z M 148.7 186.7 L 157.5 186.7 L 155.3 192.9 L 150.9 192.9 Z M 79.2 170.3 L 88.1 170.3 L 85.9 176.6 L 81.4 176.6 Z M 118.6 176.6 L 114.1 176.6 L 111.9 170.3 L 120.8 170.3 Z M 49.1 192.9 L 44.7 192.9 L 42.5 186.7 L 51.3 186.7 Z M 157.5 183.8 C 157.5 184.4 157.0 184.9 156.4 184.9 L 149.8 184.9 C 149.2 184.9 148.7 184.4 148.7 183.8 L 148.7 183.4 C 148.7 182.8 149.2 182.3 149.8 182.3 L 156.4 182.3 C 157.0 182.3 157.5 182.8 157.5 183.4 Z M 180.4 73.8 L 180.4 73.4 C 180.4 72.8 180.9 72.3 181.5 72.3 L 188.1 72.3 C 188.7 72.3 189.2 72.8 189.2 73.4 L 189.2 73.8 C 189.2 74.4 188.7 74.9 188.1 74.9 L 181.5 74.9 C 180.9 74.9 180.4 74.4 180.4 73.8 Z M 11.9 72.3 L 18.5 72.3 C 19.1 72.3 19.6 72.8 19.6 73.4 L 19.6 73.8 C 19.6 74.4 19.1 74.9 18.5 74.9 L 11.9 74.9 C 11.3 74.9 10.8 74.4 10.8 73.8 L 10.8 73.4 C 10.8 72.8 11.3 72.3 11.9 72.3 Z M 87.0 168.5 L 80.3 168.5 C 79.7 168.5 79.2 168.0 79.2 167.4 L 79.2 167.0 C 79.2 166.4 79.7 165.9 80.3 165.9 L 87.0 165.9 C 87.6 165.9 88.1 166.4 88.1 167.0 L 88.1 167.4 C 88.1 168.0 87.6 168.5 87.0 168.5 Z M 120.8 167.0 L 120.8 167.4 C 120.8 168.0 120.3 168.5 119.7 168.5 L 113.0 168.5 C 112.4 168.5 111.9 168.0 111.9 167.4 L 111.9 167.0 C 111.9 166.4 112.4 165.9 113.0 165.9 L 119.7 165.9 C 120.3 165.9 120.8 166.4 120.8 167.0 Z M 50.2 184.9 L 43.6 184.9 C 43.0 184.9 42.5 184.4 42.5 183.8 L 42.5 183.4 C 42.5 182.8 43.0 182.3 43.6 182.3 L 50.2 182.3 C 50.8 182.3 51.3 182.8 51.3 183.4 L 51.3 183.8 C 51.3 184.4 50.8 184.9 50.2 184.9 Z M 50.2 184.9"/></svg></a><a class="brand" href="../">All Ears</a></span>
     <ul>
       <li><a href="../">Home</a></li>
       <li><a href="../play/">Play</a></li>
       <li><a href="../install/" aria-current="page">Install</a></li>
-      <li><a href="https://github.com/orion-musica/Echo-Ludwig-FM-1">Source code</a></li>
+      <li><a href="https://discord.gg/8esPephVc">Join Discord</a></li>
     </ul>
   </div>
 </nav>
@@ -174,18 +189,19 @@ a.cardlink h3{text-decoration:underline;text-decoration-thickness:2px;text-under
 
 <main id="main" tabindex="-1">
   <div class="wrap">
-    <h1>Install Echo Ludwig</h1>
-    <p class="lead">Put the game on your M-VAVE FM-1 from the browser, over a USB cable. No drivers, no apps. About five minutes.</p>
-    <div class="note" role="note"><strong>Experimental</strong>Echo Ludwig is new and has been tested on very few devices. Back up first, and keep the FM-1 powered and connected until the installer says it is done. The original firmware is built into the installer, so you can always go back.</div>
+    <div class="band"><h1>Install All Ears</h1>
+    <p class="tag">After this, the game speaks for itself.</p>
+    <p>It installs from this page over a USB cable, with no drivers and no extra apps. It takes about five minutes, and you can go back to the original firmware whenever you like.</p></div>
+    <div class="note" role="note"><strong>Honest label</strong>All Ears is new and has been tested on very few devices. This version has not been tested on a real FM-1 yet. Back up first, and keep the FM-1 powered and connected until the installer says it is done. The original firmware is built into the installer, so you can always go back.</div>
 
     <section aria-labelledby="install">
-      <h2 id="install">Installer</h2>
+      <h2 id="install">Ready when you are</h2>
       <p>This page checks your browser and the build, then opens the official FM1 Open installer.</p>
       <div class="panel">
         <div>
           <div class="lcdbox" aria-live="polite" aria-atomic="true">
             <span class="sr">Status:</span>
-            <div class="state" id="state">CHECKING…</div>
+            <div class="state" id="state">Checking…</div>
             <p id="state-note">Please wait.</p>
           </div>
           <p style="margin-top:1rem"><a class="button" id="start" href="flasher.html" aria-disabled="true">Start the installer</a></p>
@@ -223,31 +239,40 @@ a.cardlink h3{text-decoration:underline;text-decoration-thickness:2px;text-under
     <section aria-labelledby="steps">
       <h2 id="steps">Steps</h2>
       <ol class="steps">
-        <li><h3>Back up</h3><p>Export the projects, voices and samples you want to keep in the M-VAVE workbench. Echo Ludwig keeps its progress in the storage place of <strong>project slot 15</strong>. Close DAWs and other MIDI apps.</p></li>
+        <li><h3>Back up</h3><p>Export the projects, voices and samples you want to keep in the M-VAVE workbench. All Ears keeps its progress in the storage place of <strong>project slot 15</strong>. Close DAWs and other MIDI apps.</p></li>
         <li><h3>Connect</h3><p>Switch the FM-1 on, plug in the cable, choose <strong>Start the installer</strong>, then <strong>Connect device</strong>. Allow MIDI and SysEx.</p></li>
         <li><h3>First time from V15</h3><p>The installer finds <code>FM-1_015</code>. Choose <strong>Enable force flash and reconnect</strong>. Nothing is written yet. Coming from FM1 Open? Skip this step.</p></li>
         <li><h3>Install</h3><p>Tick the backup confirmation, choose <strong>Force flash</strong> or <strong>Install</strong>, and accept the warning. Do not unplug while it writes.</p></li>
-        <li><h3>Play</h3><p>Wait for the sample check to finish. The FM-1 restarts and Ludwig says “Welcome to Echo Ludwig”.</p></li>
+        <li><h3>Play</h3><p>Wait for the sample check to finish. The FM-1 restarts and Ludwig says “Welcome to All Ears”.</p></li>
       </ol>
       <p>The installer page itself comes from FM1 Open and looks different from this website. If it is hard to use with your screen reader, ask a sighted friend for these few steps; after that, the game speaks for itself.</p>
+    </section>
+
+    <section aria-labelledby="first" class="band" style="margin-top:3rem">
+      <h2 id="first">Your first five minutes</h2>
+      <ol>
+        <li><strong>Listen.</strong> Ludwig welcomes you and reads the menu. Press a key on the left or right half of the keys to move, and any button to choose.</li>
+        <li><strong>Find middle C.</strong> It is the 8th key from the left. Key Explorer in the main menu names every key you press.</li>
+        <li><strong>Play the first record.</strong> Two short beeps mean it is your turn.</li>
+      </ol>
     </section>
 
     <section aria-labelledby="files">
       <h2 id="files">Files</h2>
       <p>Everything is open. Check the firmware against its SHA-256 before installing by hand.</p>
       <div class="cards">
-        <a class="cardlink" href="flasher.html"><h3>Web installer</h3><p>One HTML file with Echo Ludwig and the original V15 inside. Save it to install offline.</p></a>
+        <a class="cardlink" href="flasher.html"><h3>Web installer</h3><p>One HTML file with All Ears and the original V15 inside. Save it to install offline.</p></a>
         <a class="cardlink" href="../downloads/EchoLudwig.fwsc"><h3>EchoLudwig.fwsc</h3><p>The firmware package on its own.</p></a>
         <a class="cardlink" href="../downloads/SHA256SUMS.txt"><h3>SHA256SUMS</h3><p>Checksum of the firmware package.</p></a>
         <a class="cardlink" href="../downloads/ECHO_README.md"><h3>Player notes</h3><p>Controls, modes and storage, as plain text.</p></a>
-        <a class="cardlink" id="src" href="https://github.com/orion-musica/Echo-Ludwig-FM-1"><h3>Source code</h3><p>Full source, GPL-3.0 with the FM1 Open linking exception.</p></a>
+        <a class="cardlink" id="src" href="https://github.com/beyondpresets/all-ears-fm1"><h3>Source code</h3><p>Full source, GPL-3.0 with the FM1 Open linking exception.</p></a>
       </div>
     </section>
 
     <section aria-labelledby="stock">
-      <h2 id="stock">Back to the original firmware</h2>
+      <h2 id="stock">You can always go back</h2>
       <p>Changed your mind? Open the installer and choose <strong>Restore original V15</strong>. It installs the original firmware and restores all 128 factory voices.</p>
-      <div class="note" role="note"><strong>Progress</strong>The original firmware does not keep Echo Ludwig's stars and settings. To come back to Echo Ludwig later, use force flash again.</div>
+      <div class="note" role="note"><strong>Progress</strong>The original firmware does not keep your All Ears stars and settings. To come back to All Ears later, use force flash again.</div>
     </section>
 
     <section aria-labelledby="help" class="faq">
@@ -255,16 +280,23 @@ a.cardlink h3{text-decoration:underline;text-decoration-thickness:2px;text-under
       <details><summary>The browser does not find the FM-1</summary><p>Close other MIDI apps and installer tabs, switch the FM-1 off and on, reconnect the cable and choose Connect again. Connection details in the installer show which MIDI ports the browser found.</p></details>
       <details><summary>The start button does not work</summary><p>The ready check above says why. Wrong browser: use Chrome or Edge on a computer; Safari, Firefox and phones cannot talk to MIDI devices. Opened as a file: run <code>OPEN-SITE.bat</code> so the page runs on localhost.</p></details>
       <details><summary>The update stopped halfway</summary><p>Keep the cable in, switch the FM-1 off and on, reconnect and run the installer again with force flash.</p></details>
-      <details><summary>It says NOT BUILT</summary><p>The firmware has to be compiled once. On Windows run <code>INSTALL-ECHO.bat</code> in the project folder. It builds Echo Ludwig and opens this page on <code>http://localhost:8766</code>.</p></details>
-      <details><summary>Will I lose my projects?</summary><p>An update with the same storage layout keeps valid project slots and the sample bank; Echo Ludwig uses slot 15 for its progress. Switching from V15 does not keep them. Back up either way.</p></details>
+      <details><summary>It says “Not built yet”</summary><p>The firmware has to be compiled once. On Windows run <code>INSTALL-ECHO.bat</code> in the project folder. It builds All Ears and opens this page on <code>http://localhost:8766</code>.</p></details>
+      <details><summary>Will I lose my projects?</summary><p>An update with the same storage layout keeps valid project slots and the sample bank; All Ears uses slot 15 for its progress. Switching from V15 does not keep them. Back up either way.</p></details>
+    </section>
+
+    <section aria-labelledby="stuck">
+      <h2 id="stuck">Still stuck?</h2>
+      <p>Tell us what you hear and what you tried. Someone in our free community can help, and beginners are welcome.</p>
+      <div class="big-links"><a href="https://discord.gg/8esPephVc">Ask on Discord</a><a href="../#yours">Make All Ears your own</a></div>
     </section>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Echo Ludwig by BULØKE. Code written together with Claude. Built on FM1 Open by M-VAVE; not affiliated with M-VAVE. GPL-3.0 licence.</p>
-    <p><a href="../#statement">Accessibility of this website</a> · <a href="https://github.com/orion-musica/Echo-Ludwig-FM-1/issues">Report a problem</a></p>
+    <p><a href="https://beyondpresets.org/">Beyond Presets</a> made All Ears. Ideas and decisions: Orion-Musica. Code, voice and drawings: Claude. Built on FM1 Open by M-VAVE.</p>
+    <p>Free under GPL-3.0. An independent project, not affiliated with M-VAVE or Anthropic.</p>
+    <p><a href="../#statement">Accessibility of this website</a> · <a href="https://github.com/beyondpresets/all-ears-fm1/issues">Report a problem</a></p>
   </div>
 </footer>
 
@@ -311,10 +343,10 @@ if (built) {
 }
 const start = $('start');
 let state, note;
-if (!built) { state = 'NOT BUILT'; note = 'Compile once with INSTALL-ECHO.bat (see Help).'; }
-else if (!midi || mobile) { state = 'WRONG BROWSER'; note = 'Open this page in Chrome or Edge on a computer.'; }
-else if (!secure) { state = 'OPEN VIA SERVER'; note = 'Run OPEN-SITE.bat, or use the https site.'; }
-else { state = 'READY'; note = 'Connect the FM-1 and choose Start the installer.'; start.setAttribute('aria-disabled', 'false'); }
+if (!built) { state = 'Not built yet'; note = 'The firmware has to be built once. Run INSTALL-ECHO.bat (see Help).'; }
+else if (!midi || mobile) { state = 'Another browser, please'; note = 'Open this page in Chrome or Edge on a computer.'; }
+else if (!secure) { state = 'Open it over https'; note = 'Run OPEN-SITE.bat, or use the https site.'; }
+else { state = 'Ready'; note = 'Connect the FM-1 and choose Start the installer.'; start.setAttribute('aria-disabled', 'false'); }
 if (built && start.getAttribute('aria-disabled') === 'true') $('start-note').textContent = 'You can still save the installer from Files and open it in a supported browser.';
 if (start.getAttribute('aria-disabled') === 'true') start.removeAttribute('href');
 $('state').textContent = state;

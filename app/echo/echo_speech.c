@@ -1,4 +1,4 @@
-/* LUDWIG VOICE - tiny formant speech synthesizer for ECHO LUDWIG.
+/* LUDWIG VOICE - tiny formant speech synthesizer for ALL EARS.
  * Cascade formant synthesis (after Klatt 1980, heavily simplified):
  * a glottal pulse + aspiration noise -> four resonators in series for
  * vowels and voiced sounds, plus one parallel noise band for S, SH, F...

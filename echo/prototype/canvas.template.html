@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Echo Ludwig</title>
+<title>All Ears</title>
 <style>
 /* VOICE: quiet, for ears first. IDEA: the FM-1's own black screen.
-   PICTURE: one small white message in the dark. COLOUR: black, white, one grey.
+   PICTURE: one large word on a bright field, in the dark. COLOUR: black, white, one grey.
    TYPE: the firmware's own pixel font (drawn by the engine). LAYOUT: centre. */
 :root{color-scheme:dark;--g:#8a8a8a;--d:#2a2a2a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#000;color:#fff;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:clip}
 main{min-height:100%;display:grid;place-items:center;padding:16px}
-canvas{width:min(480px,92vw);aspect-ratio:1;image-rendering:pixelated;display:block}
+canvas{width:min(480px,92vw);aspect-ratio:1;display:block;border-radius:20px}
 #start{position:fixed;inset:0;display:grid;place-items:center;background:#000;cursor:pointer;border:0;color:#fff;font:inherit;width:100%}
 #start span{display:block;text-align:center;letter-spacing:.04em}
 #start small{color:var(--g)}
@@ -36,8 +36,8 @@ canvas{width:min(480px,92vw);aspect-ratio:1;image-rendering:pixelated;display:bl
 </style>
 </head>
 <body>
-<main><canvas id="lcd" width="240" height="240" role="img" aria-label="Echo Ludwig screen"></canvas></main>
-<button id="start" aria-label="Press any key or click to start Echo Ludwig, a listening game. Sound on."><span>&#9835;<br>ECHO LUDWIG<br><small>PRESS ANY KEY &middot; SOUND ON</small></span></button>
+<main><canvas id="lcd" width="240" height="240" role="img" aria-label="All Ears screen"></canvas></main>
+<button id="start" aria-label="Press any key or click to start All Ears, a listening game. Sound on."><span>&#9835;<br>All Ears<br><small>PRESS ANY KEY &middot; SOUND ON</small></span></button>
 <div id="keys" role="region" aria-label="Keyboard map">
 <table>
 <tr><td>A W S E D F T G Y H U J K O L P ; '</td><td>piano keys, C to F (like Ableton)</td></tr>

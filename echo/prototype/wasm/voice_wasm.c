@@ -1,4 +1,4 @@
-/* ECHO LUDWIG - LUDWIG VOICE alone, for the website: text in, 22.05 kHz PCM out. */
+/* ALL EARS - LUDWIG VOICE alone, for the website: text in, 22.05 kHz PCM out. */
 #include <stddef.h>
 #include <stdint.h>
 #include "echo_speech.h"

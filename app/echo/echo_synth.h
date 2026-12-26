@@ -1,4 +1,4 @@
-/* ECHO LUDWIG - small groove synth: one lead voice, bass, three drums,
+/* ALL EARS - small groove synth: one lead voice, bass, three drums,
  * an earcon (sound-icon) voice and a tiny step sequencer. Everything sounds
  * from the audio interrupt; the control task only posts commands.
  *   syn_*                -> control task

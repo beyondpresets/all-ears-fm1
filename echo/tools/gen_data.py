@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the shared data tables for ECHO LUDWIG.
+"""Generate the shared data tables for ALL EARS.
 
 One source (data/*.txt) -> two outputs, so the firmware and the browser
 canvas always speak the same words and play the same melodies:
@@ -29,68 +29,6 @@ def midi(tok):
     if not m:
         sys.exit('bad note ' + tok)
     return 12 * (int(m.group(2)) + 1) + NOTE[m.group(1)]
-
-
-ICONS = {  # 11x11, order must match IC_* in echo_game.h (IC_NONE is blank)
-'NONE': [''] * 11,
-'NOTE': ['    #######', '    #######', '    #     #', '    #     #', '    #     #', '    #     #',
-         '    #     #', ' ####  ####', '##### #####', '##### #####', ' ###   ### '],
-'EAR':  ['     #     ', '    ##   # ', '   ###  #  ', '#####  #  #', '#####  # # ',
-         '#####  # # ', '#####  # # ', '#####  #  #', '   ###  #  ', '    ##   # ', '     #     '],
-'KEYS': ['###########', '# # # # # #', '# # # # # #', '# # # # # #', '# # # # # #', '# # # # # #',
-         '#  #  #  # ', '#  #  #  # ', '#  #  #  # ', '#  #  #  # ', '###########'],
-'CHECK':['           ', '          #', '         ##', '        ## ', '#      ##  ', '##    ##   ',
-         ' ##  ##    ', '  ####     ', '   ##      ', '           ', '           '],
-'CROSS':['           ', ' #       # ', '  #     #  ', '   #   #   ', '    # #    ', '     #     ',
-         '    # #    ', '   #   #   ', '  #     #  ', ' #       # ', '           '],
-'STAR': ['     #     ', '     #     ', '    ###    ', '    ###    ', '###########', ' ######### ',
-         '  #######  ', '  #######  ', ' ###   ### ', ' ##     ## ', ' #       # '],
-'HEART':['           ', ' ###   ### ', '##### #####', '###########', '###########', ' ######### ',
-         '  #######  ', '   #####   ', '    ###    ', '     #     ', '           '],
-'LOCK': ['   #####   ', '  ##   ##  ', '  #     #  ', '  #     #  ', '###########', '###########',
-         '#####  ####', '####    ###', '#####  ####', '#####  ####', '###########'],
-'GEAR': ['    ###    ', ' #  ###  # ', ' ######### ', '  ##   ##  ', '###     ###', '###     ###',
-         '###     ###', '  ##   ##  ', ' ######### ', ' #  ###  # ', '    ###    '],
-'HELP': ['   #####   ', '  ##   ##  ', '  ##   ##  ', '      ##   ', '     ##    ', '    ##     ',
-         '    ##     ', '           ', '    ##     ', '    ##     ', '           '],
-'DISC': ['   #####   ', ' ##     ## ', ' #       # ', '#    #    #', '#   # #   #', '#  #   #  #',
-         '#   # #   #', '#    #    #', ' #       # ', ' ##     ## ', '   #####   '],
-'CRATE':['###########', '#         #', '###########', '# #  #  # #', '# #  #  # #', '# #  #  # #',
-         '# #  #  # #', '# #  #  # #', '# #  #  # #', '#         #', '###########'],
-'UP':   ['     #     ', '    ###    ', '   #####   ', '  #######  ', ' ######### ', '###########',
-         '    ###    ', '    ###    ', '    ###    ', '    ###    ', '    ###    '],
-'DOWN': ['    ###    ', '    ###    ', '    ###    ', '    ###    ', '    ###    ', '###########',
-         ' ######### ', '  #######  ', '   #####   ', '    ###    ', '     #     '],
-'PLAY': ['##         ', '####       ', '######     ', '########   ', '########## ', '###########',
-         '########## ', '########   ', '######     ', '####       ', '##         '],
-'BOLT': ['      #### ', '     ####  ', '    ####   ', '   ####    ', '  ######## ', ' ########  ',
-         '     ###   ', '    ###    ', '   ###     ', '  ##       ', ' #         '],
-}
-
-
-def make_font():
-    from PIL import Image, ImageDraw, ImageFont
-    f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf', 11)
-    glyphs = []
-    for code in range(32, 96):
-        img = Image.new('L', (8, 14), 0)
-        ImageDraw.Draw(img).text((0, 0), chr(code), fill=255, font=f)
-        rows_ = []
-        for y in range(1, 12):
-            b = 0
-            for x in range(7):
-                if img.getpixel((x, y)) > 110:
-                    b |= 1 << (6 - x)
-            rows_.append(b)
-        glyphs.append(rows_)
-    icons = []
-    for name, art in ICONS.items():
-        g = []
-        for y in range(11):
-            row = (art[y] if art[y] else '').ljust(11)
-            g.append(sum(1 << (10 - x) for x, ch in enumerate(row[:11]) if ch == '#'))
-        icons.append(g)
-    return glyphs, icons
 
 
 phonemes = []
@@ -202,25 +140,14 @@ o('static const char *const echo_phrases[P_COUNT] = {')
 for pid, text in phrases:
     o(f'    "{text}",')
 o('};')
-font, icons = make_font()
-o(f'/* 7x11 pixel font for ASCII 32..95 (bit 6 = leftmost pixel), then {len(icons)} 11x11 icons (bit 10 = left). */')
-o('static const uint8_t echo_font[64][11] = {')
-for g in font:
-    o('    {' + ','.join(str(b) for b in g) + '},')
-o('};')
-o('static const uint16_t echo_icons[%d][11] = {' % len(icons))
-for g in icons:
-    o('    {' + ','.join(str(b) for b in g) + '},')
-o('};')
 cpath = os.path.join(REPO, 'app', 'echo', 'echo_data.h')
 os.makedirs(os.path.dirname(cpath), exist_ok=True)
 with open(cpath, 'w', encoding='utf-8') as f:
     f.write('\n'.join(out) + '\n')
 
 # ---------- JS ----------
-font_, icons_ = make_font()
 js = {'phonemes': phonemes, 'lexicon': lexicon, 'crates': crates, 'melodies': melodies,
-      'phrases': dict(phrases), 'font': font_, 'icons': icons_}
+      'phrases': dict(phrases)}
 jpath = os.path.join(ROOT, 'prototype', 'echo_data.js')
 os.makedirs(os.path.dirname(jpath), exist_ok=True)
 with open(jpath, 'w', encoding='utf-8') as f:

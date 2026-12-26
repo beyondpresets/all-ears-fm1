@@ -1,4 +1,4 @@
-/* ECHO LUDWIG - M-VAVE FM-1 adapter (fm1_open SDK).
+/* ALL EARS (formerly ECHO LUDWIG) - M-VAVE FM-1 adapter (fm1_open SDK).
  * Connects the platform-independent game to the FM-1 panel, LCD, LEDs and
  * user Flash. Not part of the PC test or the stand-alone browser canvas.
  *
@@ -36,8 +36,7 @@ const void *const *echo_keep_linked_table(void) { return echo_keep_linked; }
 
 volatile uint8_t echo_ludwig_active = 1;
 static uint16_t band[FM1_SCREEN_WIDTH * 8];
-static unsigned shown_serial = ~0u;
-static uint8_t cleared;
+static unsigned shown_serial = ~0u, next_row = FM1_SCREEN_HEIGHT;
 
 void echo_hal_led(unsigned index, int on) { fm1_led_set(index, on); }
 int echo_hal_load(void *data, unsigned bytes)
@@ -54,24 +53,23 @@ int echo_hal_save(const void *data, unsigned bytes)
     return fm1_flash_write(ECHO_SAVE_OFFSET, copy, bytes) == FM1_FLASH_OK ? 0 : -1;
 }
 
-static uint8_t was_flash;
-static void redraw(void)
+/* The picture goes out in strips of 8 rows, a few per control poll, so the keys
+ * never wait for the LCD. */
+static void redraw(unsigned strips)
 {
     unsigned serial = echo_screen_serial();
-    if (serial == shown_serial && cleared) return;
-    int flash = fx_flash();
-    if (flash) {                               /* one fill: the whole screen white */
-        fm1_screen_fill(0, 0, FM1_SCREEN_WIDTH, FM1_SCREEN_HEIGHT, 0xffffu);
-        was_flash = 1; shown_serial = serial;
-        return;
+    if (serial != shown_serial) {
+        shown_serial = serial;
+        next_row = 0;
+        if (fx_flash()) {                      /* one fill: the whole screen white */
+            fm1_screen_fill(0, 0, FM1_SCREEN_WIDTH, FM1_SCREEN_HEIGHT, 0xffffu);
+            next_row = FM1_SCREEN_HEIGHT;
+        }
     }
-    if (!cleared || was_flash) { fm1_screen_fill(0, 0, FM1_SCREEN_WIDTH, FM1_SCREEN_HEIGHT, 0); cleared = 1; was_flash = 0; }
-    /* the message only ever occupies rows 80..159 */
-    for (unsigned y = 80; y < 160; y += 8) {
-        echo_screen_band(y, 8, band);
-        fm1_screen_blit(0, y, FM1_SCREEN_WIDTH, 8, band, FM1_SCREEN_WIDTH * 8);
+    for (; strips && next_row < FM1_SCREEN_HEIGHT; --strips, next_row += 8) {
+        echo_screen_band(next_row, 8, band);
+        fm1_screen_blit(0, next_row, FM1_SCREEN_WIDTH, 8, band, FM1_SCREEN_WIDTH * 8);
     }
-    shown_serial = serial;
 }
 
 void echo_fm1_init(void)
@@ -79,9 +77,9 @@ void echo_fm1_init(void)
     fm1_controls_init();
     fm1_screen_init();
     fm1_engine_pause(); fm1_engine_stop(); fm1_engine_resume(); /* the instrument stays silent */
-    cleared = 0; shown_serial = ~0u;
+    shown_serial = ~0u;
     echo_game_init(fm1_millis());
-    redraw();
+    redraw(FM1_SCREEN_HEIGHT / 8);
 }
 
 void echo_fm1_control(void)
@@ -94,5 +92,5 @@ void echo_fm1_control(void)
     in.buttons = c.buttons & 0x3fffu;
     for (unsigned i = 0; i < 7; ++i) in.enc[i] = c.encoders[i];
     echo_game_tick(fm1_millis(), &in);
-    redraw();
+    redraw(5);
 }

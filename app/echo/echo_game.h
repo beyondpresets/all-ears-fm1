@@ -1,4 +1,4 @@
-/* ECHO LUDWIG - game logic. Platform independent: the same file runs on
+/* ALL EARS (formerly ECHO LUDWIG) - game logic. Platform independent: the same file runs on
  * the M-VAVE FM-1 (echo_fm1.c) and in the browser canvas (WebAssembly).
  *
  * The platform calls echo_game_init once and echo_game_tick from its control
@@ -24,6 +24,8 @@ enum { IC_NONE, IC_NOTE, IC_EAR, IC_KEYS, IC_CHECK, IC_CROSS, IC_STAR, IC_HEART,
 void echo_game_init(uint32_t now_ms);
 void echo_game_tick(uint32_t now_ms, const echo_input *in);
 /* Current message, for the screen renderer. */
+enum { ECHO_MOOD_MENU, ECHO_MOOD_NOW, ECHO_MOOD_MISS, ECHO_MOOD_LISTEN, ECHO_MOOD_START };
+unsigned echo_game_mood(void);              /* picks the colour of the screen */
 void echo_game_message(unsigned *icon, const char **line1, const char **line2, unsigned *serial);
 
 /* ---- provided by the platform ---- */

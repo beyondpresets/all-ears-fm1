@@ -1,6 +1,6 @@
 # Spoken phrases. ID|text. Every word must exist in lexicon.txt (gen_data.py checks).
 # To translate the game later, translate this file + lexicon + phonemes.
-BOOT|welcome to echo ludwig.
+BOOT|welcome to all ears.
 MENU_MAIN|main menu.
 MAIN_PLAY|play
 MAIN_QUICK|quick echo
@@ -42,7 +42,7 @@ DROP|drop!
 QUICK_INTRO|quick echo. how many records can you play? you have three lives.
 NO_HINT|no hint in hard mode.
 GAME_HELP|play the melody on the keys. press any button to listen again. hold any button for the pause menu, with a hint and your score.
-HELP_1|echo ludwig is a listening game. you hear a short melody, then you play it back on the keys.
+HELP_1|all ears is a listening game. you hear a short melody, then you play it back on the keys.
 HELP_2|every round, the melody grows. play the whole melody to unlock the record, and hear the drop.
 HELP_3|if you miss a note, I tell you, higher or lower.
 HELP_4|middle C is key 8 from the left. the lowest key is F.
@@ -64,8 +64,8 @@ BTN_10|arpeggio. your score.
 BTN_11|sequencer. hint.
 BTN_12|play. select, start, or listen again.
 BTN_13|record. repeat what I said.
-SITE_1|hello! I am ludwig, the voice of echo ludwig.
-SITE_2|echo ludwig is a listening game. you hear a short melody, then you play it back on the keys.
+SITE_1|hello! I am ludwig, the voice of all ears.
+SITE_2|all ears is a listening game. you hear a short melody, then you play it back on the keys.
 SITE_3|every round, the melody grows. play the whole melody to unlock the record, and hear the drop.
 SITE_4|I speak every menu, so you can play with no screen.
 SITE_5|this page is made for screen readers. press tab to move, and enter to select.
